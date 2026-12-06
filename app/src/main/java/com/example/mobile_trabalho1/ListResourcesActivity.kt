@@ -36,7 +36,7 @@ class ListResourcesActivity : AppCompatActivity() {
         rvResources.adapter = ResourceAdapter(balances, this) { resource ->
             Toast.makeText(
                 this,
-                "${resource.name}: ${resource.amount}",
+                "${resource.name}: ${resource.formattedAmount()}",
                 Toast.LENGTH_SHORT
             ).show()
         }

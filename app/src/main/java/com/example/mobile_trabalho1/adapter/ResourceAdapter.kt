@@ -21,7 +21,7 @@ class ResourceAdapter(
 
         fun bind(resource: CurrencyBalance) {
             tvCurrencyName.text = "${resource.name} (${resource.code})"
-            tvCurrencyValue.text = formatAmount(resource)
+            tvCurrencyValue.text = resource.formattedAmount()
             itemView.setOnClickListener { click(resource) }
         }
     }
@@ -37,13 +37,5 @@ class ResourceAdapter(
 
     override fun getItemCount(): Int {
         return resources.size
-    }
-
-    private fun formatAmount(resource: CurrencyBalance): String {
-        return if (resource.code == "BTC" || resource.code == "ETH") {
-            "%.6f %s".format(resource.amount, resource.symbol)
-        } else {
-            "%s %.2f".format(resource.symbol, resource.amount)
-        }
     }
 }

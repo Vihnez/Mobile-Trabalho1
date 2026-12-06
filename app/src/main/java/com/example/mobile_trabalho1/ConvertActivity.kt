@@ -121,7 +121,7 @@ class ConvertActivity : AppCompatActivity() {
 
         val currentFromBalance = walletDAO.getBalanceByCode(fromCurrency.code)?.amount ?: 0.0
         if (amount > currentFromBalance) {
-            val formattedBalance = formatCurrency(fromCurrency.code, fromCurrency.symbol, currentFromBalance)
+            val formattedBalance = fromCurrency.formattedAmount(currentFromBalance)
             tvConvertResult.text = "Saldo insuficiente em ${fromCurrency.name} (disponível: $formattedBalance)."
             Toast.makeText(
                 this,
@@ -144,8 +144,9 @@ class ConvertActivity : AppCompatActivity() {
                 walletDAO.addAmount(fromCurrency.code, -amount)
                 walletDAO.addAmount(toCurrency.code, convertedAmount)
 
-                val formattedResult = formatCurrency(toCurrency.code, toCurrency.symbol, convertedAmount)
+                val formattedResult = toCurrency.formattedAmount(convertedAmount)
                 tvConvertResult.text = "Valor convertido: $formattedResult"
+                etConvertAmount.text.clear()
 
                 Toast.makeText(
                     this@ConvertActivity,
@@ -186,14 +187,6 @@ class ConvertActivity : AppCompatActivity() {
             "BTC" -> quotes.btcBrl.bid.toDouble()
             "ETH" -> quotes.ethBrl.bid.toDouble()
             else -> 1.0
-        }
-    }
-
-    private fun formatCurrency(code: String, symbol: String, value: Double): String {
-        return if (code == "BTC" || code == "ETH") {
-            "%.6f %s".format(value, symbol)
-        } else {
-            "%s %.2f".format(symbol, value)
         }
     }
 
