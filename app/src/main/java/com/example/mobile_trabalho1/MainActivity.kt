@@ -3,12 +3,17 @@ package com.example.mobile_trabalho1
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.mobile_trabalho1.data.dao.WalletDAO
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var walletDAO: WalletDAO
+    private lateinit var tvBalanceBrl: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,6 +24,9 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        walletDAO = WalletDAO(this)
+        tvBalanceBrl = findViewById(R.id.tvBalanceBrl)
 
         val btnDeposit = findViewById<Button>(R.id.btnDeposit)
         val btnListResources = findViewById<Button>(R.id.btnListResources)
@@ -38,5 +46,18 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, ConvertActivity::class.java)
             startActivity(intent)
         }
+
+        loadBrlBalance()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadBrlBalance()
+    }
+
+    private fun loadBrlBalance() {
+        val brlBalance = walletDAO.getBalanceByCode("BRL")
+        val amount = brlBalance?.amount ?: 0.0
+        tvBalanceBrl.text = "R$ %.2f".format(amount)
     }
 }
