@@ -1,2 +1,5 @@
 # Mobile-Trabalho1
 Repositório do 1ª Trabalho da disciplina DS 151 - DESENVOLVIMENTO Mobile.
+
+JOÃO PEDRO QUEIROZ DEGER — GRR 20230941
+VITOR HIGEN MARES DE SOUZA — GRR 20230937
